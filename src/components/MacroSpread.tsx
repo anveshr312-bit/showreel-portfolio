@@ -9,7 +9,7 @@ export const MacroSpread: React.FC = () => {
       <figure className="relative w-full">
         <div className="h-[48vh] w-full overflow-hidden bg-[var(--surface-subtle)] sm:h-[60vh] lg:h-[68vh]">
           <img
-            src="/src/assets/images/hero_swiss_composition_1795704198029.jpg"
+            src="/portfolio/systems-study.webp"
             alt="Full-bleed architectural grid and print-ready layout sheets"
             referrerPolicy="no-referrer"
             loading="lazy"

@@ -17,14 +17,14 @@ export const PracticeBentoSection: React.FC<PracticeBentoSectionProps> = ({ onNa
         <p className="max-w-md text-base leading-relaxed text-[var(--text-secondary)]">{portfolioConfig.owner.supportingCopy}</p>
       </div>
       <div className="mt-14 grid gap-5 md:grid-cols-[1.4fr_1fr]">
-        <button type="button" onClick={() => onNavigateProject('elevara')} className="group relative min-h-[340px] overflow-hidden bg-[var(--surface-subtle)] text-left md:min-h-[540px]">
-          <img src="/portfolio/brand-study.jpg" alt="Printed brand identity layouts in a sunlit studio" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"><DitherVeil src="/portfolio/brand-study.jpg" fit="cover" pattern="bayer" palette="rgb" pixelSize={2} revealRadius={210} /></div>
+        <button type="button" onClick={() => onNavigateProject('elevara')} className="group relative min-h-[340px] overflow-hidden bg-[var(--surface-subtle)] text-left md:min-h-[540px] cursor-pointer">
+          <img src="/portfolio/brand-study.webp" alt="Printed brand identity layouts in a sunlit studio" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"><DitherVeil src="/portfolio/brand-study.webp" fit="cover" pattern="bayer" palette="rgb" pixelSize={2} revealRadius={210} /></div>
           <span className="absolute bottom-5 left-5 z-10 bg-black/75 px-4 py-2 text-sm font-semibold text-white">Brand systems and visual craft</span>
         </button>
         <div className="grid gap-5">
-          <button type="button" onClick={() => onNavigateProject('edc-aitr')} className="group relative min-h-[250px] overflow-hidden bg-[var(--surface-subtle)] text-left">
-            <img src="/portfolio/systems-study.jpg" alt="Dark studio with a digital systems display" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <button type="button" onClick={() => onNavigateProject('edc-aitr')} className="group relative min-h-[250px] overflow-hidden bg-[var(--surface-subtle)] text-left cursor-pointer">
+            <img src="/portfolio/systems-study.webp" alt="Dark studio with a digital systems display" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <span className="absolute bottom-5 left-5 bg-black/75 px-4 py-2 text-sm font-semibold text-white">Web systems</span>
           </button>
           <div className="flex min-h-[250px] flex-col justify-between bg-[#7d39eb] p-7 text-white">

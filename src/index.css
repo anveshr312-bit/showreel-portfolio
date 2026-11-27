@@ -4,6 +4,16 @@
 @theme {
   --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-jakarta-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.font-jakarta-sans {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
 :root {

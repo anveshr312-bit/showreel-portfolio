@@ -4,6 +4,7 @@
  */
 
 import ContinuityLine from './components/ContinuityLine';
+import { DesignMotionLab } from './components/DesignMotionLab';
 import React, { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { AsymmetricWorkSplits } from './components/AsymmetricWorkSplits';
@@ -13,7 +14,6 @@ import { EnquiryModal } from './components/EnquiryModal';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { MotionReelModal } from './components/MotionReelModal';
-import { MotionShowcaseStrip } from './components/MotionShowcaseStrip';
 import { PracticeBentoSection } from './components/PracticeBentoSection';
 import { SakugaToastProvider, useSakugaToast } from './components/sakuga/SakugaControls';
 import { portfolioConfig } from './data/portfolioConfig';
@@ -139,7 +139,7 @@ const PortfolioShell: React.FC = () => {
 </head>
 <body>
   <h1>${portfolioConfig.owner.name}</h1>
-  <div class="meta">${portfolioConfig.owner.eyebrow}, ${portfolioConfig.contact.email}, ${portfolioConfig.contact.linkedinHandle}, ${portfolioConfig.contact.githubHandle}</div>
+  <div class="meta">${portfolioConfig.owner.eyebrow}, ${portfolioConfig.contact.email}, ${portfolioConfig.contact.instagramHandle}, ${portfolioConfig.contact.githubHandle}</div>
   <p>${portfolioConfig.about.statement}</p>
   <h2>Core Capabilities</h2>
   <ul>
@@ -172,6 +172,7 @@ const PortfolioShell: React.FC = () => {
       >
         Skip to main content
       </a>
+
 
       {!activeSlug && <ContinuityLine />}
       <Header
@@ -222,7 +223,11 @@ const PortfolioShell: React.FC = () => {
               onNavigateProject={navigateToProject}
               onOpenReelModal={() => openReelAt(0)}
             />
-            <MotionShowcaseStrip isDark={isDark} onOpenReelAtIndex={openReelAt} />
+            <DesignMotionLab
+              onNavigateProject={navigateToProject}
+              onOpenReelModal={openReelAt}
+              onOpenEnquiry={() => setIsEnquiryOpen(true)}
+            />
           </div>
         )}
       </main>

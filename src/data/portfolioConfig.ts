@@ -29,7 +29,7 @@ export const portfolioConfig: PortfolioConfig = {
       indexLabel: 'Web Systems',
       title: 'Web Architecture and Editorial Systems',
       subtitle: 'Grid-driven frontend engineering paired with structured content hierarchy',
-      image: '/portfolio/craft-study.jpg',
+      image: '/portfolio/craft-study.webp',
       linkedProjectSlug: 'edc-aitr',
       linkedProjectName: 'EDC AITR',
     },
@@ -38,7 +38,7 @@ export const portfolioConfig: PortfolioConfig = {
       indexLabel: 'Brand Identity',
       title: 'Brand Communication and Event Identity',
       subtitle: 'Cohesive print, social, and stage visual systems built for recognition',
-      image: '/portfolio/brand-study.jpg',
+      image: '/portfolio/brand-study.webp',
       linkedProjectSlug: 'legacy-and-leadership',
       linkedProjectName: 'Legacy & Leadership',
     },
@@ -47,7 +47,7 @@ export const portfolioConfig: PortfolioConfig = {
       indexLabel: 'Growth Execution',
       title: 'Motion, SEO and Growth Execution',
       subtitle: 'Connecting creative production with discoverability and measurable funnels',
-      image: '/portfolio/systems-study.jpg',
+      image: '/portfolio/systems-study.webp',
       linkedProjectSlug: 'startup-growth-campaign',
       linkedProjectName: 'Startup Growth Campaign',
     },
@@ -75,20 +75,20 @@ export const portfolioConfig: PortfolioConfig = {
       ],
       toolsAndStack: ['React', 'TypeScript', 'Tailwind CSS', 'Figma', 'Semantic HTML'],
       heroImage: {
-        src: '/portfolio/systems-study.jpg',
+        src: '/portfolio/systems-study.webp',
         alt: 'EDC AITR architectural web interface preview on warm studio display',
         caption: 'Representative editorial web layout plate — replace with live production screenshots in /src/assets/projects/01-edc-aitr/',
         isTemporaryPlaceholder: true,
       },
       galleryImages: [
         {
-          src: '/portfolio/craft-study.jpg',
+          src: '/portfolio/craft-study.webp',
           alt: 'Grid system and modular typographic layout sheets',
           caption: 'Modular 12-column Swiss layout planning & component hierarchy',
           isTemporaryPlaceholder: true,
         },
         {
-          src: '/portfolio/brand-study.jpg',
+          src: '/portfolio/brand-study.webp',
           alt: 'Aligned digital campaign cards extending the web visual language',
           caption: 'Cross-channel alignment between web typography and social graphics',
           isTemporaryPlaceholder: true,
@@ -145,10 +145,10 @@ export const portfolioConfig: PortfolioConfig = {
         subtitle: 'Transitioning from ad-hoc announcements to a unified editorial web framework',
         leftLabel: 'Grid & Wireframe Architecture',
         leftCaption: 'Foundational layout rhythm and content zoning',
-        leftImage: '/portfolio/craft-study.jpg',
+        leftImage: '/portfolio/craft-study.webp',
         rightLabel: 'Final Interface Presentation',
         rightCaption: 'High-contrast editorial hierarchy and focused focal points',
-        rightImage: '/portfolio/systems-study.jpg',
+        rightImage: '/portfolio/systems-study.webp',
       },
     },
     {
@@ -172,14 +172,14 @@ export const portfolioConfig: PortfolioConfig = {
       ],
       toolsAndStack: ['After Effects', 'Premiere Pro', 'Illustrator', 'Photoshop', 'Figma'],
       heroImage: {
-        src: '/portfolio/brand-study.jpg',
+        src: '/portfolio/brand-study.webp',
         alt: 'Legacy & Leadership architectural event poster system on travertine monolith',
         caption: 'Event branding & architectural poster direction — replace with actual event collateral in /src/assets/projects/02-legacy-leadership/',
         isTemporaryPlaceholder: true,
       },
       galleryImages: [
         {
-          src: '/portfolio/craft-study.jpg',
+          src: '/portfolio/craft-study.webp',
           alt: 'Dramatic architectural lighting frame for event teaser motion design',
           caption: 'Visual tone exploration for event opener and stage reveal graphics',
           isTemporaryPlaceholder: true,
@@ -252,14 +252,14 @@ export const portfolioConfig: PortfolioConfig = {
       ],
       toolsAndStack: ['Figma', 'Illustrator', 'Photoshop', 'Editorial Typography'],
       heroImage: {
-        src: '/portfolio/craft-study.jpg',
+        src: '/portfolio/craft-study.webp',
         alt: 'Elevara minimalist cotton paper campaign print cards on concrete surface',
         caption: 'Elevara tactile visual communication study — replace with final campaign plates in /src/assets/projects/03-elevara/',
         isTemporaryPlaceholder: true,
       },
       galleryImages: [
         {
-          src: '/portfolio/systems-study.jpg',
+          src: '/portfolio/systems-study.webp',
           alt: 'Editorial spread and campaign architecture',
           caption: 'Campaign messaging cadence paired with visual layout rhythm',
           isTemporaryPlaceholder: true,
@@ -324,14 +324,14 @@ export const portfolioConfig: PortfolioConfig = {
       ],
       toolsAndStack: ['Figma', 'Photoshop', 'Illustrator', 'Canva Pro (Systemized)'],
       heroImage: {
-        src: '/portfolio/brand-study.jpg',
+        src: '/portfolio/brand-study.webp',
         alt: 'Grid of Swiss-inspired graphic design social media cards on warm paper',
         caption: 'Social creative grid system — replace with curated social post exports in /src/assets/projects/04-edc-social/',
         isTemporaryPlaceholder: true,
       },
       galleryImages: [
         {
-          src: '/portfolio/brand-study.jpg',
+          src: '/portfolio/brand-study.webp',
           alt: 'Event extension of social design system',
           caption: 'Extending grid discipline from daily social feeds to flagship events',
           isTemporaryPlaceholder: true,
@@ -396,14 +396,14 @@ export const portfolioConfig: PortfolioConfig = {
       ],
       toolsAndStack: ['After Effects', 'Premiere Pro', 'DaVinci Resolve', 'Sound Design'],
       heroImage: {
-        src: '/portfolio/craft-study.jpg',
+        src: '/portfolio/craft-study.webp',
         alt: 'Minimalist dark architectural monoliths with vermilion light plane motion frame',
         caption: 'Motion art direction frame — link MP4 reels in portfolioConfig.ts & /src/assets/projects/05-motion-visuals/',
         isTemporaryPlaceholder: true,
       },
       galleryImages: [
         {
-          src: '/portfolio/brand-study.jpg',
+          src: '/portfolio/brand-study.webp',
           alt: 'Kinetic event poster frame',
           caption: 'Translating static typographic posters into temporal motion sequences',
           isTemporaryPlaceholder: true,
@@ -481,7 +481,7 @@ export const portfolioConfig: PortfolioConfig = {
         'HTML / React SSR & SPA Auditing',
       ],
       heroImage: {
-        src: '/portfolio/systems-study.jpg',
+        src: '/portfolio/systems-study.webp',
         alt: 'Technical SEO audit schematic monograph and structural blueprint sheets',
         caption: 'Technical SEO diagnostic framework — populate verified client audit metrics in portfolioConfig.ts',
         isTemporaryPlaceholder: true,
@@ -721,7 +721,7 @@ export const portfolioConfig: PortfolioConfig = {
         'Analytics & KPI Modeling',
       ],
       heroImage: {
-        src: '/portfolio/systems-study.jpg',
+        src: '/portfolio/systems-study.webp',
         alt: 'Startup growth strategy workbook showing editorial calendar and strategic flow',
         caption: 'Self-initiated strategy demonstration — replace concept brand details in portfolioConfig.ts when adapting for a live team',
         isTemporaryPlaceholder: true,
@@ -890,14 +890,14 @@ export const portfolioConfig: PortfolioConfig = {
             format: 'Instagram / LinkedIn Carousel (4:5)',
             headline: 'Stop scheduling meetings to ask what is already documented.',
             visualNote: 'High-contrast editorial cover, stark grotesk headline, minimal index tag, clean diagram on the second slide.',
-            image: '/portfolio/brand-study.jpg',
+            image: '/portfolio/brand-study.webp',
           },
           {
             title: 'Editorial Brief — 30-Day Execution Map',
             format: 'LinkedIn Document / Strategy Guide',
             headline: 'One operating rhythm for design, growth, and engineering.',
             visualNote: 'Print-inspired grid spread showcasing structured weekly blocks and clear ownership.',
-            image: '/portfolio/systems-study.jpg',
+            image: '/portfolio/systems-study.webp',
           },
         ],
         reelConcepts: [
@@ -958,7 +958,7 @@ export const portfolioConfig: PortfolioConfig = {
       visualTheme: 'grid',
       featuredProjectSlug: 'technical-seo-audit',
       featuredProjectLabel: 'Technical SEO Audit',
-      previewImage: '/portfolio/systems-study.jpg',
+      previewImage: '/portfolio/systems-study.webp',
     },
     {
       number: 'Content',
@@ -975,7 +975,7 @@ export const portfolioConfig: PortfolioConfig = {
       visualTheme: 'editorial',
       featuredProjectSlug: 'startup-growth-campaign',
       featuredProjectLabel: 'Startup Growth Campaign',
-      previewImage: '/portfolio/systems-study.jpg',
+      previewImage: '/portfolio/systems-study.webp',
     },
     {
       number: 'Design',
@@ -992,7 +992,7 @@ export const portfolioConfig: PortfolioConfig = {
       visualTheme: 'identity',
       featuredProjectSlug: 'elevara',
       featuredProjectLabel: 'Elevara',
-      previewImage: '/portfolio/craft-study.jpg',
+      previewImage: '/portfolio/craft-study.webp',
     },
     {
       number: 'Engineering',
@@ -1010,7 +1010,7 @@ export const portfolioConfig: PortfolioConfig = {
       visualTheme: 'motion',
       featuredProjectSlug: 'edc-aitr',
       featuredProjectLabel: 'EDC AITR',
-      previewImage: '/portfolio/craft-study.jpg',
+      previewImage: '/portfolio/craft-study.webp',
     },
   ],
 
@@ -1023,7 +1023,7 @@ export const portfolioConfig: PortfolioConfig = {
       projectContext: 'Event Branding and Motion Design',
       orientation: 'landscape',
       durationLabel: '00:28',
-      thumbnail: '/portfolio/craft-study.jpg',
+      thumbnail: '/portfolio/craft-study.webp',
       videoUrl: undefined,
       isTemporaryVisual: true,
       motionNotes:
@@ -1038,7 +1038,7 @@ export const portfolioConfig: PortfolioConfig = {
       projectContext: 'Organizational Social Content',
       orientation: 'vertical',
       durationLabel: '00:18',
-      thumbnail: '/portfolio/brand-study.jpg',
+      thumbnail: '/portfolio/brand-study.webp',
       videoUrl: undefined,
       isTemporaryVisual: true,
       motionNotes:
@@ -1053,7 +1053,7 @@ export const portfolioConfig: PortfolioConfig = {
       projectContext: 'Personal Visual Communication',
       orientation: 'landscape',
       durationLabel: '00:34',
-      thumbnail: '/portfolio/craft-study.jpg',
+      thumbnail: '/portfolio/craft-study.webp',
       videoUrl: undefined,
       isTemporaryVisual: true,
       motionNotes:
@@ -1068,7 +1068,7 @@ export const portfolioConfig: PortfolioConfig = {
       projectContext: 'Growth Campaign Concept',
       orientation: 'vertical',
       durationLabel: '00:24',
-      thumbnail: '/portfolio/brand-study.jpg',
+      thumbnail: '/portfolio/brand-study.webp',
       videoUrl: undefined,
       isTemporaryVisual: true,
       motionNotes:
@@ -1138,10 +1138,12 @@ export const portfolioConfig: PortfolioConfig = {
     intro:
       'Evaluating for a multidisciplinary digital marketing, creative technologist, or founding growth role? Reach out directly or compose a structured enquiry below.',
     email: 'anveshr312@gmail.com',
-    linkedinUrl: 'https://www.linkedin.com/in/anveshrathore',
-    linkedinHandle: 'linkedin.com/in/anveshrathore',
-    githubUrl: 'https://github.com/anveshrathore',
-    githubHandle: 'github.com/anveshrathore',
+    instagramUrl: 'https://instagram.com/anvesh__rathore',
+    linkedinUrl: 'https://instagram.com/anvesh__rathore',
+    instagramHandle: '@anvesh__rathore',
+    linkedinHandle: '@anvesh__rathore',
+    githubUrl: 'https://github.com/anveshr312-bit',
+    githubHandle: 'github.com/anveshr312-bit',
     resumePdfUrl: undefined,
     enquiryScopeOptions: [
       'Full-Time / Founding Digital Role',
