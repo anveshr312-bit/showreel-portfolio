@@ -1,173 +1,221 @@
 import React from 'react';
-import { ArrowUpRight, Play, Sparkles, Film, Compass } from 'lucide-react';
-import TiltedCard from './reactbits/TiltedCard';
-import DynamicWeight from './originkit/DynamicWeight';
-import SpotlightText from './originkit/SpotlightText';
+import { portfolioData } from '../data/portfolioConfig';
+import { BrandMark } from './collage/BrandMark';
+import {
+  HeroAboutScript,
+  HeroBracketL,
+  HeroChibiMascot,
+  HeroCircularStamp,
+  HeroFlameDoodle,
+  HeroPinkFlameTail,
+  HeroPinkSmiley,
+  HeroPixelCursor,
+  HeroStarburst,
+  HeroStarDivider,
+} from './collage/HeroDoodles';
 
 interface HeroProps {
-  isDark: boolean;
-  onToggleTheme: (dark: boolean) => void;
-  onExploreWork: () => void;
-  onOpenReelModal: () => void;
-  onNavigateProject: (slug: string) => void;
+  onOpenConnect: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenReelModal }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenConnect }) => {
+  const { identity, hero, contact } = portfolioData;
+
+  const pillLinks = [
+    {
+      id: 'email',
+      label: contact.email,
+      onClick: onOpenConnect,
+      external: false,
+    },
+    {
+      id: 'instagram',
+      label: contact.instagramHandle,
+      href: contact.instagramUrl,
+      external: true,
+    },
+    {
+      id: 'github',
+      label: contact.githubHandle,
+      href: contact.githubUrl,
+      external: true,
+    },
+    {
+      id: 'edc',
+      label: 'edcaitr.vercel.app',
+      href: contact.edcUrl,
+      external: true,
+    },
+  ];
+
   return (
     <section
-      id="overview"
-      aria-label="Introduction and Creative Practice"
-      className="relative z-10 w-full overflow-hidden border-b border-[var(--line)] bg-[#09090b] text-white selection:bg-[#c6ff33] selection:text-black"
+      id="hero"
+      className="zine-grunge-bg relative overflow-hidden border-b border-[var(--line-dark)] pt-8 pb-14 sm:pt-12 sm:pb-18 lg:pt-14 lg:pb-20"
     >
-      {/* Architectural Background Subtle Grid */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"
-        aria-hidden="true"
-      />
-
-      {/* Ambient glow accent */}
-      <div
-        className="pointer-events-none absolute top-12 left-1/4 h-[350px] w-[500px] -translate-x-1/2 rounded-full bg-[#c6ff33]/10 blur-[140px]"
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto max-w-[1400px] px-6 py-8 sm:px-8 lg:px-12">
-        {/* Top Telemetry Bar (Tysha style) */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5 font-mono text-[11px] uppercase tracking-wider text-neutral-400">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-[#c6ff33] animate-pulse" />
-            <span className="text-neutral-200">Available for founding design & creative roles</span>
-          </div>
-          <div className="hidden md:flex items-center gap-6">
-            <span className="inline-flex items-center gap-1.5 text-neutral-400">
-              <Compass size={13} className="text-[#c6ff33]" />
-              Indore, IN &middot; 22.7196&deg; N, 75.8577&deg; E
-            </span>
-            <span className="text-white/20">|</span>
-            <span className="text-neutral-400">4K Motion &middot; Brand &middot; Web Systems</span>
-          </div>
-          <div className="font-mono text-neutral-400">
-            01 / 06 &middot; DIRECTION
-          </div>
-        </div>
-
-        {/* Main Editorial Grid */}
-        <div className="grid grid-cols-1 gap-12 py-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-          {/* Left Column: Monumental Editorial Statement */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-[#c6ff33]">
-              <Sparkles size={12} className="text-[#c6ff33]" />
-              <span>Independent Creative & Technologist</span>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left Polaroid Collage Cluster */}
+          <div className="relative mx-auto flex w-full max-w-[440px] items-center justify-center px-6 pt-16 pb-10 sm:px-10 sm:pt-20 sm:pb-12 lg:col-span-6 lg:max-w-none">
+            {/* Top-left flame + brush "About ME" + neon-pink X X smiley */}
+            <div className="pointer-events-none absolute top-0 left-2 z-20 flex items-start gap-1 sm:left-6">
+              <HeroFlameDoodle className="h-11 w-9 shrink-0 sm:h-14 sm:w-12" />
+              <div className="mt-1 sm:mt-2">
+                <HeroAboutScript className="h-11 w-36 sm:h-14 sm:w-44" />
+              </div>
             </div>
 
-            <h1 className="mt-6 text-5xl font-black tracking-[-0.04em] sm:text-7xl lg:text-[5.5rem] leading-[0.92] text-white">
-              I MAKE <br />
-              <span className="text-[#c6ff33]">IDEAS</span> <br />
-              <span className="font-editorial italic font-normal text-neutral-200">HAPPEN.</span>
-            </h1>
+            <div className="pointer-events-none absolute top-11 left-0 z-20 sm:top-14 sm:left-1">
+              <HeroPinkSmiley className="h-12 w-14 sm:h-16 sm:w-20" />
+            </div>
 
-            <p className="mt-6 max-w-xl text-base sm:text-lg text-neutral-300 leading-relaxed font-light">
-              I bring together visual direction, 3D motion graphics, and full-stack web engineering
-              to translate ambitious concepts into visceral digital experiences.
+            {/* Left-edge circular rotating stamp ring */}
+            <div className="pointer-events-none absolute top-1/2 left-0 z-20 -translate-y-1/2 sm:-left-1">
+              <HeroCircularStamp className="h-24 w-24 sm:h-32 sm:w-32" />
+            </div>
+
+            {/* Top-right chibi skull/mascot doodle */}
+            <div className="pointer-events-none absolute top-2 right-1 z-20 sm:top-3 sm:right-4">
+              <HeroChibiMascot className="h-20 w-20 sm:h-28 sm:w-28" />
+            </div>
+
+            {/* Right-edge starburst sticker */}
+            <div className="pointer-events-none absolute top-1/2 right-1 z-20 -translate-y-8 sm:right-4">
+              <HeroStarburst className="h-16 w-16 sm:h-20 sm:w-20" />
+            </div>
+
+            {/* Sweeping neon-pink flame/wave behind bottom-right of Polaroid */}
+            <div className="pointer-events-none absolute right-3 bottom-1 z-0 sm:right-8 sm:bottom-2">
+              <HeroPinkFlameTail className="h-36 w-32 sm:h-48 sm:w-44" />
+            </div>
+
+            {/* Tilted Polaroid Print */}
+            <div className="tilt-polaroid group relative z-10 w-full max-w-[260px] bg-[#EEEEEC] p-3 pb-5 shadow-[0_24px_60px_rgba(0,0,0,0.72)] sm:max-w-[320px] sm:p-4 sm:pb-6">
+              <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-[#141416]">
+                <img
+                  src={hero.portraitSrc}
+                  alt={hero.portraitAlt}
+                  className="h-full w-full object-cover object-top grayscale contrast-[1.18] brightness-[0.98] transition-[filter] duration-500 group-hover:grayscale-0 group-hover:contrast-100"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/15"
+                  aria-hidden="true"
+                />
+              </div>
+
+              <div className="mt-3.5 flex items-end justify-between gap-2 px-1 text-[#0C0C0E] sm:mt-4">
+                <span className="font-marker text-sm leading-none tracking-wide underline decoration-2 underline-offset-4 sm:text-lg">
+                  ANVESH RATHORE
+                </span>
+                <span className="font-marker text-xs leading-none tracking-wider text-[#3A3A38] sm:text-sm">
+                  INDORE, IN
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Typography & Intro Cluster */}
+          <div className="relative z-10 lg:col-span-6">
+            <div className="flex items-start justify-between gap-4">
+              <h1 className="font-display text-[4.25rem] leading-[0.86] font-extrabold tracking-tight text-[#F4F4F0] sm:text-[5.5rem] lg:text-[6.5rem]">
+                HI!!
+              </h1>
+              <HeroBracketL className="mt-2 hidden h-10 w-10 shrink-0 opacity-90 sm:block lg:h-12 lg:w-12" />
+            </div>
+
+            <p className="mt-5 max-w-xl text-base leading-relaxed font-medium text-[#F4F4F0] sm:text-lg">
+              {identity.introParagraph}
+            </p>
+            <p className="mt-2 max-w-xl font-mono text-xs text-[#A8A8A2] sm:text-sm">
+              {identity.tagline}
             </p>
 
-            {/* Tysha-style Metrics Table */}
-            <div className="mt-8 grid grid-cols-3 gap-4 border-y border-white/10 py-5">
-              <div>
-                <p className="font-mono text-2xl sm:text-3xl font-extrabold text-[#c6ff33]">4K 60P</p>
-                <p className="mt-0.5 font-mono text-[10px] sm:text-xs uppercase text-neutral-400">Motion Master</p>
-              </div>
-              <div className="border-l border-white/10 pl-4">
-                <p className="font-mono text-2xl sm:text-3xl font-extrabold text-white">14+ Assets</p>
-                <p className="mt-0.5 font-mono text-[10px] sm:text-xs uppercase text-neutral-400">Identity Systems</p>
-              </div>
-              <div className="border-l border-white/10 pl-4">
-                <p className="font-mono text-2xl sm:text-3xl font-extrabold text-white">99/100</p>
-                <p className="mt-0.5 font-mono text-[10px] sm:text-xs uppercase text-neutral-400">Web Performance</p>
-              </div>
+            {/* Staggered stepped collage lead-ins */}
+            <div className="mt-7 space-y-5">
+              {hero.leadIns[0] && (
+                <div className="sm:pl-6">
+                  <p className="max-w-lg text-sm leading-relaxed text-[#F4F4F0]/90 sm:text-base">
+                    <span className="mr-2 inline-block border-b-2 border-[#C6FF33] bg-[#F4F4F0]/10 px-1.5 py-0.5 font-display text-base font-extrabold tracking-tight text-[#F4F4F0] sm:text-lg">
+                      {identity.leadIns[0]}
+                    </span>
+                    {hero.leadIns[0]}
+                  </p>
+                </div>
+              )}
+
+              {hero.leadIns[1] && (
+                <div className="sm:pl-14">
+                  <p className="max-w-lg text-sm leading-relaxed text-[#F4F4F0]/90 sm:text-base">
+                    <span className="mr-2 inline-block border-b-2 border-[#FF1E6E] bg-[#F4F4F0]/10 px-1.5 py-0.5 font-display text-base font-extrabold tracking-tight text-[#F4F4F0] sm:text-lg">
+                      {identity.leadIns[1]}
+                    </span>
+                    {hero.leadIns[1]}
+                  </p>
+                </div>
+              )}
             </div>
 
-            {/* Action Bar */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={onExploreWork}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#c6ff33] px-6 py-3.5 text-xs sm:text-sm font-bold text-black transition-all hover:bg-[#b0eb20] shadow-[0_0_24px_rgba(198,255,51,0.3)] cursor-pointer"
+            {/* Primary & Secondary CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-6 sm:pl-6">
+              <a
+                href="#work"
+                className="inline-flex items-center rounded-[4px] bg-[#C6FF33] px-5 py-3 font-mono text-xs font-bold text-[#0C0C0E] transition-colors hover:bg-[#d6ff66] sm:text-sm"
               >
-                <span>Explore selected work</span>
-                <ArrowUpRight size={15} />
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenReelModal}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-xs sm:text-sm font-medium text-white transition-all hover:bg-white/10 hover:border-white/40 cursor-pointer"
+                See what I&apos;ve made
+              </a>
+              <a
+                href="#motion"
+                className="border-b-2 border-[#FF1E6E] pb-1 font-mono text-xs font-semibold text-[#F4F4F0] transition-colors hover:text-[#FF1E6E] sm:text-sm"
               >
-                <Play size={14} className="text-[#c6ff33]" fill="#c6ff33" />
-                <span>Watch 2026 Showreel</span>
-                <span className="font-mono text-[10px] text-neutral-400">(00:26)</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Right Column: Architectural Portrait Card with Telemetry */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-md">
-              {/* Outer Architectural Frame */}
-              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-neutral-900/90 p-4 shadow-2xl backdrop-blur-md">
-                <div className="flex items-center justify-between pb-3 font-mono text-[11px] text-neutral-400">
-                  <span className="text-[#c6ff33]">ARCHIVE // 01</span>
-                  <span>INDORE STUDIO</span>
-                </div>
-
-                <div className="relative overflow-hidden rounded-xl bg-neutral-950 aspect-[4/5]">
-                  <TiltedCard
-                    imageSrc="/showreel/portrait-shot.webp"
-                    altText="Anvesh Rathore - Digital Creative and Technologist"
-                    containerHeight="100%"
-                    containerWidth="100%"
-                    imageHeight="100%"
-                    imageWidth="100%"
-                    rotateAmplitude={8}
-                    scaleOnHover={1.02}
-                    glare={0.2}
-                    radius={12}
-                    showTooltip={false}
-                  />
-
-                  {/* Corner Watermark */}
-                  <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-lg bg-black/75 px-3 py-2 backdrop-blur-md text-[11px] font-mono">
-                    <span className="text-white font-semibold">ANVESH RATHORE</span>
-                    <span className="text-[#c6ff33]">CREATIVE TECH</span>
-                  </div>
-                </div>
-
-                <div className="mt-3 flex items-center justify-between pt-2 border-t border-white/10 font-mono text-[10px] text-neutral-400">
-                  <span>SPEC: VISUAL DIRECTION</span>
-                  <span>STATUS: ACTIVE &middot; 2026</span>
-                </div>
-              </div>
-
-              {/* Decorative side accent pill */}
-              <div className="absolute -bottom-4 -right-4 hidden sm:flex items-center gap-2 rounded-lg border border-white/15 bg-black/90 px-3 py-1.5 font-mono text-[11px] text-[#c6ff33] backdrop-blur-md shadow-xl">
-                <Film size={12} />
-                <span>Showreel Loaded</span>
-              </div>
+                Watch reels
+              </a>
             </div>
           </div>
         </div>
 
-        {/* Bottom Continuity Ticker Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5 font-mono text-[11px] uppercase tracking-wider text-neutral-400">
-          <div className="flex flex-wrap items-center gap-6 text-neutral-300">
-            <span className="text-[#c6ff33]">&bull; 01 MOTION GRAPHICS</span>
-            <span>&bull; 02 3D BRAND SYSTEMS</span>
-            <span>&bull; 03 WEB ARCHITECTURE</span>
-            <span className="hidden sm:inline">&bull; 04 GROWTH & SEO</span>
+        {/* Bottom Monogram & Contact Pill Bar */}
+        <div className="mt-14 flex flex-col items-center gap-5 border-t border-[var(--line-dark)] pt-10 sm:mt-16">
+          <div className="flex flex-col items-center gap-2 text-center">
+            <BrandMark
+              className="h-11 w-11"
+              variant="lime"
+              title="A* Anvesh Rathore Monogram"
+            />
+            <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#F4F4F0] uppercase sm:text-sm">
+              ANVESH RATHORE
+            </span>
           </div>
-          <div className="flex items-center gap-2 text-neutral-400">
-            <span>SCROLL TO EXPLORE ARCHIVE</span>
-            <span className="text-[#c6ff33]">&darr;</span>
+
+          <div className="relative flex w-full flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            {pillLinks.map((pill, index) => (
+              <React.Fragment key={pill.id}>
+                {pill.onClick ? (
+                  <button
+                    type="button"
+                    onClick={pill.onClick}
+                    className="rounded-full border border-[#F4F4F0]/40 bg-[#0C0C0E]/80 px-4 py-1.5 font-mono text-xs text-[#F4F4F0] transition-colors hover:border-[#C6FF33] hover:text-[#C6FF33] sm:px-5 sm:py-2 cursor-pointer"
+                  >
+                    {pill.label}
+                  </button>
+                ) : (
+                  <a
+                    href={pill.href}
+                    target={pill.external ? '_blank' : undefined}
+                    rel={pill.external ? 'noopener noreferrer' : undefined}
+                    className="rounded-full border border-[#F4F4F0]/40 bg-[#0C0C0E]/80 px-4 py-1.5 font-mono text-xs text-[#F4F4F0] transition-colors hover:border-[#C6FF33] hover:text-[#C6FF33] sm:px-5 sm:py-2"
+                  >
+                    {pill.label}
+                  </a>
+                )}
+                {index < pillLinks.length - 1 && (
+                  <HeroStarDivider className="h-3.5 w-3.5 shrink-0" />
+                )}
+              </React.Fragment>
+            ))}
+
+            <div className="pointer-events-none hidden translate-y-4 md:block">
+              <HeroPixelCursor className="h-7 w-7" />
+            </div>
           </div>
         </div>
       </div>

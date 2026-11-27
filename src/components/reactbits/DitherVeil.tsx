@@ -6,7 +6,7 @@ import { Mesh, Program, RenderTarget, Renderer, Texture, Triangle } from 'ogl';
 
 import './DitherVeil.css';
 
-const DEFAULT_SRC = '/portfolio/portrait.webp';
+const DEFAULT_SRC = '/portfolio/anvesh-actual.webp';
 
 const ORDERED: Record<string, number> = { bayer: 0, noise: 1, lines: 2 };
 

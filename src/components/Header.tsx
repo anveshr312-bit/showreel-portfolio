@@ -1,134 +1,121 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { portfolioConfig } from '../data/portfolioConfig';
-import DirectionHover from './originkit/DirectionHover';
-import { SakugaActionButton } from './sakuga/SakugaControls';
+import { portfolioData } from '../data/portfolioConfig';
+import { BrandMark } from './collage/BrandMark';
 
-interface HeaderProps {
-  currentPath: string;
-  onNavigateHome: (sectionId?: string) => void;
-  onOpenEnquiry: () => void;
-}
-
-const NAV_ITEMS = [
-  { label: 'Overview', sectionId: 'overview' },
-  { label: 'Work', sectionId: 'work' },
-  { label: 'Motion', sectionId: 'motion' },
-  { label: 'Contact', sectionId: 'contact' },
+const NAV_LINKS = [
+  { label: 'Work', href: '#work' },
+  { label: 'Showreel', href: '#motion' },
+  { label: 'Roles', href: '#roles' },
+  { label: 'Storytelling', href: '#interests' },
+  { label: 'About', href: '#about' },
 ];
 
-export const Header: React.FC<HeaderProps> = ({
-  currentPath,
-  onNavigateHome,
-  onOpenEnquiry,
-}) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+interface HeaderProps {
+  onOpenConnect: () => void;
+}
 
-  const handleLinkClick = (sectionId?: string) => {
-    setMobileMenuOpen(false);
-    onNavigateHome(sectionId);
-  };
+export const Header: React.FC<HeaderProps> = ({ onOpenConnect }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        toggleButtonRef.current?.focus({ preventScroll: true });
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--canvas)]/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-8 px-6 lg:px-8">
-        {/* Zone 1: Clean Single-Element Brand Wordmark */}
+    <header className="sticky top-0 z-40 border-b border-[var(--line-dark)] bg-[#0C0C0E]/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <a
-          href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            handleLinkClick();
-          }}
-          className="group flex items-center gap-3 text-base font-semibold tracking-[-0.01em] text-[var(--text-primary)] whitespace-nowrap shrink-0 cursor-pointer"
+          href="#hero"
+          className="inline-flex items-center gap-2.5 text-[var(--ink-light)] transition-colors hover:text-[var(--color-3-accent)]"
+          onClick={() => setMenuOpen(false)}
         >
-          <img
-            src="/favicon.png"
-            alt="Anvesh Rathore brand symbol"
-            className="h-7 w-7 rounded-lg object-contain transition-transform duration-300 group-hover:scale-105"
-          />
-          <div className="flex flex-col">
-            <span className="leading-tight">{portfolioConfig.owner.name}</span>
-            <span className="hidden sm:inline font-mono text-[10px] text-[var(--text-muted)] tracking-wider uppercase">
-              Creative Direction &middot; Motion
-            </span>
-          </div>
+          <BrandMark className="h-8 w-8 shrink-0" variant="lime" title="A* Brand Mark" />
+          <span className="font-display text-sm font-extrabold tracking-tight sm:text-base">
+            {portfolioData.identity.name}
+          </span>
         </a>
 
-        {/* Zone 2: Single-Line Navigation Links with Originkit DirectionHover */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6">
-          {NAV_ITEMS.map((item) => (
+        {/* Mobile menu toggle */}
+        <button
+          ref={toggleButtonRef}
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[var(--line-dark)] text-[var(--ink-light)] transition-colors hover:border-[var(--color-3-accent)] hover:text-[var(--color-3-accent)] md:hidden cursor-pointer"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav-drawer"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          {menuOpen ? (
+            <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+          ) : (
+            <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+          )}
+        </button>
+
+        {/* Desktop navigation */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-6 md:flex"
+        >
+          {NAV_LINKS.map((link) => (
             <a
-              key={item.sectionId}
-              href={`/#${item.sectionId}`}
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick(item.sectionId);
-              }}
-              className="py-1 text-sm font-medium text-[var(--text-secondary)] whitespace-nowrap shrink-0"
+              key={link.href}
+              href={link.href}
+              className="font-mono text-xs font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--color-3-accent)]"
             >
-              <DirectionHover text={item.label} />
+              {link.label}
             </a>
           ))}
-        </nav>
-
-        {/* Zone 3: Single Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="hidden sm:block">
-            <SakugaActionButton
-              variant="primary"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenEnquiry();
-              }}
-            >
-              {currentPath.startsWith('/work/') ? 'Discuss project' : 'Get in touch'}
-            </SakugaActionButton>
-          </div>
-
           <button
             type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--line)] text-[var(--text-primary)] md:hidden cursor-pointer"
+            onClick={onOpenConnect}
+            className="rounded-[4px] bg-[var(--color-3-accent)] px-4 py-2 font-mono text-xs font-bold text-[var(--ink-dark)] transition-colors hover:bg-[#d6ff66] cursor-pointer"
           >
-            {mobileMenuOpen ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
+            Say Hello
           </button>
-        </div>
+        </nav>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
+      {/* Mobile drawer */}
+      {menuOpen && (
         <nav
+          id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="border-t border-[var(--line)] bg-[var(--canvas)] px-6 py-4 md:hidden"
+          className="border-t border-[var(--line-dark)] bg-[#0C0C0E] px-4 py-4 md:hidden"
         >
-          <div className="flex flex-col divide-y divide-[var(--line)]">
-            {NAV_ITEMS.map((item) => (
+          <div className="flex flex-col gap-1">
+            {NAV_LINKS.map((link) => (
               <a
-                key={item.sectionId}
-                href={`/#${item.sectionId}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleLinkClick(item.sectionId);
-                }}
-                className="py-3 text-base font-medium text-[var(--text-primary)] hover:text-[var(--accent)]"
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="rounded-[4px] px-3 py-2.5 font-mono text-sm font-medium text-[var(--ink-light)] transition-colors hover:bg-white/5 hover:text-[var(--color-3-accent)]"
               >
-                {item.label}
+                {link.label}
               </a>
             ))}
-            <div className="pt-4">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenEnquiry();
-                }}
-                className="w-full rounded-md bg-[var(--solid-bg)] px-4 py-3 text-sm font-medium text-[var(--solid-ink)] cursor-pointer"
-              >
-                Get in touch
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenConnect();
+              }}
+              className="mt-2 text-center rounded-[4px] bg-[var(--color-3-accent)] px-4 py-3 font-mono text-xs font-bold text-[var(--ink-dark)] transition-colors hover:bg-[#d6ff66] cursor-pointer"
+            >
+              Say Hello
+            </button>
           </div>
         </nav>
       )}

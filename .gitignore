@@ -6,5 +6,6 @@ coverage/
 *.log
 .playwright-cli/
 .aistudio/
+.agents/
 .env*
 !.env.example
