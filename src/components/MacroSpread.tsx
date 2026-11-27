@@ -9,8 +9,8 @@ export const MacroSpread: React.FC = () => {
       <figure className="relative w-full">
         <div className="h-[48vh] w-full overflow-hidden bg-[var(--surface-subtle)] sm:h-[60vh] lg:h-[68vh]">
           <img
-            src="/portfolio/systems-study.webp"
-            alt="Full-bleed architectural grid and print-ready layout sheets"
+            src="/showreel/ai-visual.webp"
+            alt="Futuristic generative visual craft & digital systems art"
             referrerPolicy="no-referrer"
             loading="lazy"
             className="h-full w-full object-cover"

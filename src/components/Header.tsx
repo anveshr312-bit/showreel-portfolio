@@ -39,9 +39,19 @@ export const Header: React.FC<HeaderProps> = ({
             e.preventDefault();
             handleLinkClick();
           }}
-          className="text-base font-semibold tracking-[-0.01em] text-[var(--text-primary)] whitespace-nowrap shrink-0"
+          className="group flex items-center gap-3 text-base font-semibold tracking-[-0.01em] text-[var(--text-primary)] whitespace-nowrap shrink-0 cursor-pointer"
         >
-          {portfolioConfig.owner.name}
+          <img
+            src="/favicon.png"
+            alt="Anvesh Rathore brand symbol"
+            className="h-7 w-7 rounded-lg object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+          <div className="flex flex-col">
+            <span className="leading-tight">{portfolioConfig.owner.name}</span>
+            <span className="hidden sm:inline font-mono text-[10px] text-[var(--text-muted)] tracking-wider uppercase">
+              Creative Direction &middot; Motion
+            </span>
+          </div>
         </a>
 
         {/* Zone 2: Single-Line Navigation Links with Originkit DirectionHover */}
