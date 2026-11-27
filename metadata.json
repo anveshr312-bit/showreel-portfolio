@@ -1,0 +1,6 @@
+{
+  "name": "MERIDIAN Reference Studio Monitor",
+  "description": "Precision CNC-machined 6061-T6 aluminum nearfield reference studio monitor product showcase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
